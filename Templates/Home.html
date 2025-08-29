@@ -1,0 +1,256 @@
+{% extends "index.html" %}
+{% block title %} Home{% endblock title %}
+{% load static %}
+{% block style %}
+    <style>
+        .job-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.3);
+            border: 2px solid #0d6efd; /* Highlight border effect */
+        }
+
+        .job-card .card-header {
+            background-color: #0d6efd;
+            color: #fff;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .job-card .btn-primary {
+            background-color: #0d6efd;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .job-card .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+    </style>
+
+{% endblock style %}
+{% block content %}
+    <div class="container-fluid px-4 my-2">
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-pause="hover">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active"
+                    aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{% static 'images/banner1.jpg' %}" class="d-block w-100"
+                        style="height: 500px; object-fit: cover;" alt="Exclusive Watch Collection - Image 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/bannner2.jpg' %}" class="d-block w-100"
+                        style="height: 500px; object-fit: cover;" alt="Stylish Watch Designs - Image 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/banner3.jpg' %}" class="d-block w-100"
+                        style="height: 500px; object-fit: cover;" alt="Premium Watches Collection - Image 3">
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev"
+                aria-label="Previous">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next"
+                aria-label="Next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+
+
+        <section class="search border py-5  my-4">
+            <div class="search-form ">
+                <h2 class="text-center text-primary">Find Your Dream Job</h2>
+                <div class="input-group rounded mx-auto w-50">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search by keyword...">
+                    <button class="btn btn-danger py-2" type="button" disabled>Search</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="job-listings">
+            <h2 class="text-center text-primary py-3 mb-3">Latest Job Listings</h2>
+            <div class="row" id="jobCards">
+                <div class="col-md-3 card px-0 mx-auto my-2 job-card" data-keywords="web developer netstar india">
+                    <div class="card-header">
+                        <h3 class="text-center">Web Developer</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Company: NET STAR Infotech</p>
+                    <p>Location: India</p>
+                    <p>Description: Good Web Developer</p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=Web Developer&company=NET STAR Infotech&location=India&job_type=Full-time&description=Good Web Developer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto ms-2 my-2 job-card" data-keywords="graphic designer hcl india">
+                    <div class="card-header">
+                        <h3 class="text-center">Graphic Designer</h3>
+                    </div>
+                    <div class="card-body"><p>Company: HCL Tech</p>
+                        <p>Location: India</p>
+                        <p>Description: Good Graphic Designer</p></div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=Graphic Designer&company=HCL Tech&location=India&job_type=part-time&description=Good Graphic Designer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto ms-2 my-2 job-card" data-keywords="data scientist wipro pune">
+                    <div class="card-header">
+                        <h3 class="text-center">Data Scientist</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Company: Wipro</p>
+                    <p>Location: Pune</p>
+                    <p>Description: Experienced Data Scientist</p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=Data Scientist&company=Wipro&location=Pune&job_type=Hybid&description=Experienced Data Scientist"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto  my-2 job-card" data-keywords="ai engineer google bangalore">
+                    <div class="card-header">
+                        <h3 class="text-center">AI Engineer</h3>
+                    </div>
+                <div class="card-body">
+                    <p>Company: Google</p>
+                    <p>Location: Bangalore</p>
+                    <p>Experience: 3+ years</p>
+                </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=AI Engineer&company=Google&location=Bangalore&job_type=Full-time&description=Experienced AI Engineer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto ms-2 my-2 job-card"
+                    data-keywords="mobile app developer infosys bangalore">
+                    <div class="card-header">
+                        <h3 class="text-center">Mobile App Developer</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Company: Infosys</p>
+                    <p>Location: Bangalore</p>
+                    <p>Experience: 2-4 years</p>
+                    <p>Description: Experienced Mobile App Developer</p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=Mobile App Developer&company=Infosys&location=Bangalore&job_type=Hybid&description=Experienced Mobile App Developer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto ms-2 my-2 job-card" data-keywords="cyber security analyst ibm delhi">
+                    <div class="card-header">
+                        <h3 class="text-center">Cyber Security Analyst</h3>
+                    </div>
+                <div class="card-body">
+                    <p>Company: IBM</p>
+                    <p>Location: Delhi</p>
+                    <p>Experience: 3-5 years</p>
+                    <p>Description: Experienced Cyber Security Analyst</p>
+                </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=Cyber Security Analyst&company=IBM&location=Delhi&job_type=Hybid&description=Experienced Cyber Security Analyst"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto  my-2 job-card"
+                    data-keywords="database administrator oracle hyderabad">
+                    <div class="card-header">
+                        <h3 class="text-center">Database Administrator</h3>
+                    </div>
+                <div class="card-body">
+                    <p>Company: Oracle</p>
+                    <p>Location: Hyderabad</p>
+                    <p>Experience: 2-6 years</p>
+                    <p>Description: Good Database Administrator</p>
+                </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=Database Administrator&company=Oracle&location=Hyderabad&job_type=Full-time&description=Good Database Administrator"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto ms-2 my-2 job-card" data-keywords="ai engineer google bangalore">
+                    <div class="card-header">
+                        <h3 class="text-center">AI Engineer</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Company: Google</p>
+                    <p>Location: Bangalore</p>
+                    <p>Experience: 3+ years</p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=AI Engineer&company=Google&location=Bangalore&job_type=Full-time&description=Experienced AI Engineer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto ms-2 my-2 job-card" data-keywords="java developer infosys bangalore">
+                    <div class="card-header">
+                        <h3 class="text-center">Java Developer</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Company: Infosys</p>
+                    <p>Location: Bangalore</p>
+                    <p>Experience: 2-5 years</p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=Java Developer&company=Infosys&location=Bangalore&job_type=Full-time&description=Experienced Java Developer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto my-2 job-card" data-keywords="python developer google hyderabad">
+                    <div class="card-header">
+                        <h3 class="text-center">Python Developer</h3>
+                    </div>
+                <div class="card-body"> <p>Company: Google</p>
+                    <p>Location: Hyderabad</p>
+                    <p>Experience: 3-6 years</p></div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=Python Developer&company=Google&location=Hyderabad&job_type=Full-time&description=Experienced Python Developer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto ms-2 my-2 job-card" data-keywords="php developer tcs pune">
+                    <div class="card-header">
+                        <h3 class="text-center">PHP Developer</h3>
+                    </div>
+                <div class="card-body">
+                    <p>Company: TCS</p>
+                    <p>Location: Pune</p>
+                    <p>Experience: 1-4 years</p>
+                </div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=PHP Developer&company=TCS&location=Pune&job_type=Full-time&description=Experienced PHP Developer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+                <div class="col-md-3 card px-0 mx-auto ms-2 my-2 job-card" data-keywords=".net developer microsoft chennai">
+                    <div class="card-header">
+                        <h3 class="text-center">.NET Developer</h3>
+                    </div>
+                    <div class="card-body"><p>Company: Microsoft</p>
+                        <p>Location: Chennai</p>
+                        <p>Experience: 2-5 years</p></div>
+                    <div class="card-footer text-center">
+                        <a href="{% url 'apply' %}?title=.Net Developer&company=Microsoft&location=Chennai&job_type=Full-time&description=Experienced .NET Developer"><button class="btn btn-primary">Apply Now</button></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+{% endblock content %}
+{% block script %}
+    $(document).ready(function () {
+        $('#searchInput').on('keyup', function () {
+            let value = $(this).val().toLowerCase().trim(); // Added .trim() for safety
+            $('.job-card').each(function () {
+                $(this).toggle($(this).attr('data-keywords').toLowerCase().includes(value));
+            });
+        });
+    });
+
+{% endblock script %}

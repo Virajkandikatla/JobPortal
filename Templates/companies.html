@@ -1,0 +1,85 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Companies{% endblock title %}
+
+{% block content %}
+    <section class="container py-5">
+        <h2 class="text-center mb-4 text-primary">Featured Companies</h2>
+        <div class="row g-4">
+            <div class="col-md-4" id="company-list">
+                <!-- Company Cards -->
+                <div class="card shadow-sm border-primary">
+                    <div class="card-body">
+                        <h3 class="card-title">TCS</h3>
+                        <p><i class="fas fa-industry"></i> Industry: Technology</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Location: India</p>
+                        <p>Leading tech company specializing in software development.</p>
+                        <a class="btn btn-primary w-100" href="https://youtu.be/wvTvS_BYM6Y" target="_blank">About Company</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-body">
+                        <h3 class="card-title">COGNIZANT</h3>
+                        <p><i class="fas fa-paint-brush"></i> Industry: Design</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Location: India</p>
+                        <p>Top-notch graphic design and UI/UX services.</p>
+                        <a class="btn btn-danger w-100" href="https://youtu.be/2tX_i0RpPkg" target="_blank">About Company</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-success">
+                    <div class="card-body">
+                        <h3 class="card-title">WIPRO</h3>
+                        <p><i class="fas fa-database"></i> Industry: Data Science</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Location: India</p>
+                        <p>Big data and artificial intelligence experts.</p>
+                        <a class="btn btn-success w-100" href="https://youtu.be/gKQoyJgN9Pw" target="_blank">About Company</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-info">
+                    <div class="card-body">
+                        <h3 class="card-title">MICROSOFT</h3>
+                        <p><i class="fas fa-laptop-code"></i> Industry: Technology</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Location: India</p>
+                        <p>Innovative solutions in software and AI.</p>
+                        <a class="btn btn-info w-100" href="https://youtu.be/dkvvrZfjgA0" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-warning">
+                    <div class="card-body">
+                        <h3 class="card-title">IBM</h3>
+                        <p><i class="fas fa-robot"></i> Industry: Artificial Intelligence</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Location: USA</p>
+                        <p>Global leader in AI and enterprise solutions.</p>
+                        <a class="btn btn-warning w-100" href="https://youtu.be/K8uJwCklz0k" target="_blank">About Company</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-dark">
+                    <div class="card-body">
+                        <h3 class="card-title">DELOITTE</h3>
+                        <p><i class="fas fa-briefcase"></i> Industry: Consulting</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Location: Global</p>
+                        <p>Leading global provider of consulting and audit services.</p>
+                        <a class="btn btn-dark w-100" href="https://youtu.be/yVwpS1_JnvI" target="_blank">About Company</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock content %}
+

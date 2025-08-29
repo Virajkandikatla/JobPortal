@@ -1,0 +1,79 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Listings{% endblock title %}
+
+
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Placement Portal Lite - Notifications</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .notification {
+      border-left: 4px solid #0078D7;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      background-color: #eef3f7;
+      border-radius: 5px;
+    }
+    .notification h3 {
+      margin: 0 0 5px;
+      color: #0078D7;
+    }
+    .notification p {
+      margin: 0;
+      color: #555;
+    }
+    .timestamp {
+      font-size: 0.85em;
+      color: #888;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📢 Notifications</h1>
+
+    <div class="notification">
+      <h3>New Job Opening: Software Engineer at Infosys</h3>
+      <p>Apply before September 5th. Package: ₹6.5 LPA. Location: Pune.</p>
+      <div class="timestamp">Posted: Aug 29, 2025</div>
+    </div>
+
+    <div class="notification">
+      <h3>Interview Call: TCS Digital</h3>
+      <p>Your interview is scheduled for Sept 2nd at 10:00 AM. Check your email for details.</p>
+      <div class="timestamp">Posted: Aug 28, 2025</div>
+    </div>
+
+    <div class="notification">
+      <h3>Application Status: Wipro</h3>
+      <p>Your application has been shortlisted. Await further instructions.</p>
+      <div class="timestamp">Posted: Aug 27, 2025</div>
+    </div>
+
+  </div>
+</body>
+</html>
+{% endblock content %}

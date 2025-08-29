@@ -1,0 +1,53 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Listings{% endblock title %}
+
+
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user_profile.username }} - Profile</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background: #f3f2ef; }
+        .profile-container { max-width: 900px; margin: 30px auto; }
+        .job-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-container">
+    <h1>{{ user_profile.get_full_name|default:user_profile.username }}</h1>
+    <p><strong>Email:</strong> {{ user_profile.email }}</p>
+
+    <h2 class="mt-4">Applied Jobs</h2>
+
+    {% if user_profile.userjobapplication_set.all %}
+        {% for job in user_profile.userjobapplication_set.all %}
+            <div class="job-card">
+                <h4>{{ job.company }} <small>({{ job.job_type }})</small></h4>
+                <p>{{ job.description }}</p>
+                <small>Applied on: {{ job.applied_at|date:"M d, Y" }}</small><br>
+                {% if job.resume %}
+                    <a href="{{ job.resume.url }}" target="_blank" class="btn btn-sm btn-primary mt-2">View Resume</a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No jobs applied yet.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
+{% endblock content %}

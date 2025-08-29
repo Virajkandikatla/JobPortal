@@ -1,0 +1,56 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Contact Us
+{% endblock title %}
+
+{% block content %}
+    <section class="contact-us bg-light py-2">
+        <div class="container">
+            {% for message in messages %}
+            <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
+                <strong>{{message}}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+
+            <div class="text-center mb-4">
+                <h1 class="text-dark fw-bold">Contact Us</h1>
+                <p class="text-secondary">If you have any questions, suggestions, or issues, please reach out to us.</p>
+            </div>
+
+            <form action="#" method="post" class="bg-white p-4 rounded shadow">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label fw-bold">Full Name:</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Your name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-bold">Email Address:</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="number" class="form-label fw-bold">Phone no.</label>
+                    <input type="text" id="number" name="number" class="form-control" placeholder="Your mobile number" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="message" class="form-label fw-bold">Message:</label>
+                    <textarea id="message" name="message" class="form-control" rows="4" placeholder="Your message" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Submit</button>
+            </form>
+
+            <div class="contact-info text-center mt-4">
+                <h2 class="text-dark fw-bold">Our Contact Information</h2>
+                <p class="text-secondary">Email: <a href="mailto:demo@jobportal.com" class="text-success">demo@jobportal.com</a></p>
+                <p class="text-secondary">Phone: +123 456 7890</p>
+                <p class="text-secondary">Address: 123 Job Street, City, Country</p>
+            </div>
+        </div>
+    </section>
+
+
+{% endblock content %}

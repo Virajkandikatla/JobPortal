@@ -1,0 +1,81 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Listings{% endblock title %}
+
+
+
+{% block content %}
+
+    <section class="container my-5">
+        <h2 class="text-center mb-4 text-primary">Available Job Positions</h2>
+        <div class="row">
+            <div class="col-md-6 mb-3 d-flex align-items-stretch">
+                <div class="card shadow-sm w-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Software Engineer</h3>
+                        <p class="text-secondary">Company: Tech Solutions</p>
+                        <p>Location: Remote</p>
+                        <p>Description: Looking for a skilled software engineer with experience in web development.</p>
+                        <a href="{% url 'apply' %}?title=Software Engineer&company=Tech Solutions&location=Remote&job_type=Full-time&description=Looking for a skilled software engineer with experience in web development." class="btn btn-primary w-100">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3 d-flex align-items-stretch">
+                <div class="card shadow-sm w-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Project Manager</h3>
+                        <p class="text-secondary">Company: Innovative Projects</p>
+                        <p>Location: New York, USA</p>
+                        <p>Description: Seeking a project manager with excellent communication skills and experience in agile methodologies.</p>
+                        <a href="{% url 'apply' %}?title=Project Manager&company=Innovative Projects&location=New York, USA&job_type=Full-time&description=Seeking a project manager with excellent communication skills and experience in agile methodologies." class="btn btn-primary w-100">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3 d-flex align-items-stretch">
+                <div class="card shadow-sm w-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Data Analyst</h3>
+                        <p class="text-secondary">Company: Data Insights</p>
+                        <p>Location: California, USA</p>
+                        <p>Description: Data analyst position for a candidate proficient in Python and SQL.</p>
+                        <a href="{% url 'apply' %}?title=Data Analyst&company=Data Insights&location=California, USA&job_type=Full-time&description=Data analyst position for a candidate proficient in Python and SQL." class="btn btn-primary w-100">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3 d-flex align-items-stretch">
+                <div class="card shadow-sm w-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Full Stack Web Developer</h3>
+                        <p class="text-secondary">Company: Wipro</p>
+                        <p>Location: California, USA</p>
+                        <p>Description: A Full Stack Web Developer designs and implements both client-side and server-side software for websites and applications.</p>
+                        <a href="{% url 'apply' %}?title=Full Stack Web Developer&company=Wipro&location=California, USA&job_type=Full-time&description=A Full Stack Web Developer designs and implements both client-side and server-side software for websites and applications." class="btn btn-primary w-100">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3 d-flex align-items-stretch">
+                <div class="card shadow-sm w-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Product Manager</h3>
+                        <p class="text-secondary">Company: Tesla</p>
+                        <p>Location: Mumbai</p>
+                        <p>Description: A Product Manager oversees the development and lifecycle of a product from conception to launch, ensuring it meets market needs and business goals.</p>
+                        <a href="{% url 'apply' %}?title=Product Manager&company=Tesla&location=Mumbai&job_type=Full-time&description=A Product Manager oversees the development and lifecycle of a product from conception to launch, ensuring it meets market needs and business goals." class="btn btn-primary w-100">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3 d-flex align-items-stretch">
+                <div class="card shadow-sm w-100">
+                    <div class="card-body">
+                        <h3 class="card-title">UX Designer</h3>
+                        <p class="text-secondary">Company: Apple</p>
+                        <p>Location: USA</p>
+                        <p>Description: Design user interface to enhance user experience.</p>
+                        <a href="{% url 'apply' %}?title=UX Designer&company=Apple&location=USA&job_type=Full-time&description=Design user interface to enhance user experience." class="btn btn-primary w-100">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock content %}

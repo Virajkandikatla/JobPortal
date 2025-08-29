@@ -1,0 +1,54 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}
+About
+{% endblock title %}
+{% block content %}
+    <section class="about-us py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h1 class="display-4 text-primary">About Us</h1>
+                <p class="lead">Empowering job seekers and employers with a seamless experience.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h2 class="text-dark">Our Mission</h2>
+                    <p>Our mission is to simplify the job search process by offering a user-friendly platform that enables candidates to search for jobs and employers to find the right talent.</p>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <h2 class="text-dark">What We Offer</h2>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Comprehensive job search portal with hundreds of listings</li>
+                        <li class="list-group-item">Easy-to-use job filters for convenience</li>
+                        <li class="list-group-item">Resume building tools and career resources</li>
+                        <li class="list-group-item">A secure platform for both job seekers and employers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row my-4">
+                <div class="col-md-6">
+                    <h2 class="text-dark">Meet Our Team</h2>
+                    <p>We are a passionate team of developers, designers, and recruiters committed to creating an easy and effective job search platform.</p>
+                </div>
+                <div class="col-md-6">
+                    <h2 class="text-dark">More About Our Services</h2>
+                    <h3 class="mt-3 text-secondary">Homepage</h3>
+                    <p>The homepage is designed to offer easy navigation with a clean layout and intuitive interface.</p>
+
+                    <h3 class="text-secondary">Jobs</h3>
+                    <p>Our job section features thousands of listings across various industries to suit diverse career goals.</p>
+
+                    <h3 class="text-secondary">IT Companies</h3>
+                    <p>We partner with top IT companies such as TCS, Cognizant, and Microsoft to offer top-tier tech roles.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <h2 class="text-dark">Contact Us</h2>
+                <p>Got any questions? Feel free to <a href="/contact" class="text-primary fw-bold">contact us</a>. We're always here to help!</p>
+            </div>
+        </div>
+    </section>
+{% endblock content %}
